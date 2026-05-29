@@ -4,29 +4,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"project2/internal/pokecache"
 	"strings"
 )
-
-type config struct {
-	nextLocationAreaURL     string
-	previousLocationAreaURL string
-	cache                   *pokecache.Cache
-}
-
-type cliCommand struct {
-	name        string
-	description string
-	callback    func(*config, []string) error
-}
-
-type locationAreaExploreResponse struct {
-	PokemonEncounters []struct {
-		Pokemon struct {
-			Name string `json:"name"`
-		} `json:"pokemon"`
-	} `json:"pokemon_encounters"`
-}
 
 func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
@@ -85,6 +64,21 @@ func getCommands() map[string]cliCommand {
 			name:        "explore",
 			description: "Explore a location area",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch",
+			description: "Catch a Pokemon",
+			callback:    commandCatch,
+		},
+		"inspect": {
+			name:        "inspect",
+			description: "Inspect a caught Pokemon",
+			callback:    commandInspect,
+		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "List all caught Pokemon",
+			callback:    commandPokedex,
 		},
 	}
 }
